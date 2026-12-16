@@ -37,7 +37,7 @@ rasapi32!RasHangUpW
     GetProcAddress("RasCustomHangUp")     and calls it
 {% endhighlight %}
 
-The dial path performs its check at `rasapi32.dll+0xc7830`. All offsets in this post are from the Windows Canary ARM64 build `10.0.26300.9818`.
+The dial path performs its check at `rasapi32.dll+0xc7830`. All offsets in this post are from the Windows build `10.0.26300.9818`.
 
 There is one catch. Because the dial (connect) path *does* check it, the entry must not contain `CustomRasDialDll=` at dial time (the dial fails with error 5). So we dial a clean entry first, and add the line to the phonebook afterwards.
 
@@ -85,7 +85,7 @@ class H(BaseHTTPRequestHandler):
 HTTPServer(('0.0.0.0', 80), H).serve_forever()
 {% endhighlight %}
 
-Now you might start to get the idea! All HTTP and DNS traffic coming out of our tunnel is redirected to `portal.local`. That way the NCSI probe always gets our `302`, even if the client resolved `www.msftconnecttest.com` via another resolver.
+Now you might start to get the idea! All HTTP and DNS traffic coming out of our tunnel is redirected to the VPN server itself. That way the NCSI probe always gets our `302`, even if the client resolved `www.msftconnecttest.com` via another resolver.
 
 {% highlight bash %}
 $ iptables -t nat -A PREROUTING -i ppp+ -p tcp --dport 80 -j REDIRECT --to-ports 80
@@ -218,7 +218,7 @@ HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion
 
 It still worked there, so I reported it to MSRC on 3 December 2026.
 
-MSRC marked it as a duplicate four days later. Microsoft had apparently already fixed it on 10 November 2026 as [CVE-2026-119853](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119853){:target="_blank"}{:rel="noopener noreferrer"} (Remote Access API Elevation of Privilege Vulnerability, CVSS 7.8). Both of my 26H2 builds are below `10.0.26300.9911`, the lowest fixed build MSRC lists for 26H2. It's weird that the newest ARM64 Canary build did not contain the fix yet, more than three weeks after it shipped for all the versions listed in the advisory. The Canary channel is not on that list either. But it does explain the odd timeline below; I reported a bug that, everywhere except on my Canary box, was already fixed 🥲. 
+MSRC marked it as a duplicate four days later. Microsoft had apparently already fixed it on 10 November 2026 as [CVE-2026-119853](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119853){:target="_blank"}{:rel="noopener noreferrer"} (Remote Access API Elevation of Privilege Vulnerability, CVSS 7.8). Both of my 26H2 builds are below `10.0.26300.9911`, the lowest fixed build MSRC lists for 26H2. It's weird that the latest ARM64 Canary VHDX from Microsoft did not contain the fix yet, more than three weeks after it shipped for all the versions listed in the advisory. The Canary channel is not on that list either. But it does explain the odd timeline below; I reported a bug that, everywhere except on my Canary box, was already fixed 🥲. 
 
 <div class="table-responsive">
     <table class="table">
@@ -261,4 +261,4 @@ MSRC marked it as a duplicate four days later. Microsoft had apparently already 
     </table>
 </div>
 
-The fix is available via the November 2026 security updates. All affected products and fixed builds are listed in the [Security Update Guide](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119853){:target="_blank"}{:rel="noopener noreferrer"}. Three weeks late, but in good company.
+The fix is available via the November 2026 security updates. All affected products and fixed builds are listed in the [Security Update Guide](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119853){:target="_blank"}{:rel="noopener noreferrer"}. 
