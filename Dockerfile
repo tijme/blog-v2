@@ -1,4 +1,4 @@
-FROM ruby:3.2
+FROM ruby:3.4
 
 # Install system dependencies and Ruby tools
 RUN apt-get update && \
@@ -8,9 +8,8 @@ RUN apt-get update && \
       git \
       graphviz \
     && gem install \
-      bundler -v 2.1.4 \
+      bundler \
       webrick \
-    && gem uninstall bundler -v '>= 3' || true \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
@@ -20,7 +19,7 @@ WORKDIR /usr/src/app
 COPY Gemfile Gemfile.lock /tmp/
 
 # Install gems during build
-RUN cd /tmp && bundle install --jobs 4 --retry 3 --path /usr/local/bundle
+RUN cd /tmp && bundle config set --local path /usr/local/bundle && bundle install --jobs 4 --retry 3
 
 # Set the working directory for the app
 WORKDIR /usr/src/app

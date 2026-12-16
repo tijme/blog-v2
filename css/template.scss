@@ -104,6 +104,10 @@ hr {
     opacity: 0.1;
 }
 
+.table {
+    --bs-table-bg: transparent;
+}
+
 .text-accent {
     color: darken($accent, 5%) !important;
 
