@@ -2,6 +2,8 @@
 version                             : 2.0.1
 
 # Site
+title                               : Tijme Gommers
+url                                 : "https://tij.me"
 site_title                          : Tijme Gommers
 site_description                    : A blog about cyber security and software engineering, mainly focussed on adversary tactics and red team operations.
 site_keywords                       : cybernetic, security, hacking, programming, software, development, engineering, blog, tijme, gommers, red, team, adversary, simulation, threat, oscp
