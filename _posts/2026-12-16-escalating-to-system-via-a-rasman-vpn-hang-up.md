@@ -196,6 +196,15 @@ nt authority\system
 
 It doesn't always land on the first run. The disconnect depends on the NCSI probe firing over the freshly dialed tunnel, so it can take a few tries. Also, don't test it over RDP. The full tunnel takes your RDP session down with it; the exploit still completes, you just don't get to watch.
 
+{% 
+    include lightbox.html 
+    image="/img/escalating-to-system-via-a-rasman-vpn-hang-up/exploit.png"
+    title="The RasMan exploit running on a Windows ARM64 Canary build"
+    album="exploit"
+    width="3018" 
+    height="1796"
+%}
+
 ### 4. Disclosure
 
 I developed the exploit on Windows 11 Insider Preview 26H2, x64 build `10.0.26300.9445` and ARM64 build `10.0.26300.9818`. Before reporting, I wanted to make sure it was not already fixed. So I also tested it on the latest ARM64 Canary build.
