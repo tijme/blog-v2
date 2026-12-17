@@ -1,5 +1,5 @@
 # Version
-version                             : 2.0.1
+version                             : 2.1.0
 
 # Site
 title                               : Tijme Gommers
@@ -39,6 +39,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - dotenv
+  - Dockerfile
 
 # Force include CNAME for gh-pages deployment
 include:
@@ -64,6 +65,8 @@ compress_html:
 # Compress output CSS
 sass:
   style: compressed # You might prefer to minify using :compressed
+  sourcemap: never
+  quiet_deps: true
 
 # RSS feed
 feed:

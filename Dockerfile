@@ -1,4 +1,4 @@
-FROM ruby:3.4
+FROM ruby:4.0
 
 # Install system dependencies and Ruby tools
 RUN apt-get update && \
