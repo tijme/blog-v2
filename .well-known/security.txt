@@ -1,0 +1,9 @@
+---
+layout: null
+sitemap: false
+---
+Contact: {{ '/responsible-disclosure/' | absolute_url }}
+Expires: 2099-12-31T23:59:59Z
+Preferred-Languages: en
+Canonical: {{ '/.well-known/security.txt' | absolute_url }}
+Policy: {{ '/responsible-disclosure/' | absolute_url }}

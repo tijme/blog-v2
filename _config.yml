@@ -5,7 +5,8 @@ version                             : 2.1.0
 title                               : Tijme Gommers
 url                                 : "https://tij.me"
 site_title                          : Tijme Gommers
-site_description                    : A blog about cyber security and software engineering, mainly focussed on adversary tactics and red team operations.
+site_description                    : &site_description A blog about cyber security and software engineering, mainly focussed on adversary tactics and red team operations.
+description                         : *site_description
 site_keywords                       : cybernetic, security, hacking, programming, software, development, engineering, blog, tijme, gommers, red, team, adversary, simulation, threat, oscp
 site_favicon                        : img/favicon.svg
 site_logo                           : img/logo.svg
@@ -20,9 +21,27 @@ author_linkedin                     : tijme
 author_paypal                       : https://www.paypal.com/paypalme/tijmegommers
 author_bunq                         : https://bunq.me/tijme
 
-author: 
+author:
   name: Tijme Gommers
   uri: "https://tij.me"
+  url: "https://tij.me/about/"
+  twitter: tijme
+
+# Used by jekyll-seo-tag
+twitter:
+  username: tijme
+social:
+  name: Tijme Gommers
+  links:
+    - https://twitter.com/tijme
+    - https://www.linkedin.com/in/tijme/
+    - https://github.com/tijme
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      robots: index, follow
 
 # Layout
 layout_content_width                : col-12 col-sm-12 col-md-12 col-lg-11 col-xl-8 col-xll-6
@@ -41,15 +60,13 @@ exclude:
   - dotenv
   - Dockerfile
 
-# Force include CNAME for gh-pages deployment
+# Force include CNAME for gh-pages deployment, and .well-known (dot folders are excluded by default)
 include:
   - CNAME
+  - .well-known
 
 # Collections
 collections:
-  pages:
-    output: true
-    permalink: /:path/
   posts:
     permalink: /blog/:slug/
 
@@ -92,3 +109,4 @@ plugins:
   - jekyll-feed
   - jekyll-redirect-from
   - jekyll-sitemap
+  - jekyll-seo-tag

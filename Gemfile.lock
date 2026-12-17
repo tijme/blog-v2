@@ -89,6 +89,8 @@ GEM
       jekyll (>= 3.3, < 5.0)
     jekyll-sass-converter (3.1.0)
       sass-embedded (~> 1.75)
+    jekyll-seo-tag (2.9.1)
+      jekyll (>= 3.8, < 5.0)
     jekyll-sitemap (1.4.0)
       jekyll (>= 3.7, < 5.0)
     jekyll-watch (2.2.1)
@@ -196,6 +198,7 @@ DEPENDENCIES
   jekyll-graphviz-dot (~> 0.1.4)
   jekyll-inline-svg (~> 1.1.5)
   jekyll-redirect-from (~> 0.17)
+  jekyll-seo-tag (~> 2.9)
   jekyll-sitemap (~> 1.4)
   jemoji (~> 0.13)
   kramdown (~> 2.5)
@@ -243,6 +246,7 @@ CHECKSUMS
   jekyll-inline-svg (1.1.5) sha256=1458f9caa9381c8da509e2007e61aeb57ce4f79bb2366dd0cc377527c3b6f8bc
   jekyll-redirect-from (0.17.0) sha256=703dab0428b20bb5d550ab83d3c28b65bb5ecc0f734c5e61ee680de391b3e897
   jekyll-sass-converter (3.1.0) sha256=83925d84f1d134410c11d0c6643b0093e82e3a3cf127e90757a85294a3862443
+  jekyll-seo-tag (2.9.1) sha256=ed5c757a091048b6ef9109f856f84a29beaeb70f531ba5775a5e92129a28093e
   jekyll-sitemap (1.4.0) sha256=0de08c5debc185ea5a8f980e1025c7cd3f8e0c35c8b6ef592f15c46235cf4218
   jekyll-watch (2.2.1) sha256=bc44ed43f5e0a552836245a54dbff3ea7421ecc2856707e8a1ee203a8387a7e1
   jemoji (0.13.0) sha256=5d4c3e8e2cbbb2b73997c31294f6f70c94e4d4fade039373e86835bcf5529e7c

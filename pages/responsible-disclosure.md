@@ -1,5 +1,6 @@
 ---
 layout: page
+permalink: /responsible-disclosure/
 title: Responsible Disclosure
 description: If you discover a vulnerability, we would like to know about it so we can take steps to address it as quickly as possible.
 keywords: responsible, disclosure, guidelines, contact, security, bug, bounty
@@ -7,6 +8,7 @@ include_in_header: false
 include_in_footer: true
 order: 3
 robots: noindex, nofollow
+sitemap: false
 ---
 
 We consider the security of our systems a top priority. But no matter how much effort we put into system security, there can still be vulnerabilities present. If you discover a security vulnerability, we would like to know about it so we can take steps to address it as quickly as possible. We would like to ask you to help us better protect our clients and our systems.

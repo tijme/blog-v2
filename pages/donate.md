@@ -1,5 +1,6 @@
 ---
 layout: page
+permalink: /donate/
 title: Donate
 include_in_header: true
 include_in_footer: true

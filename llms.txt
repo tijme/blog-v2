@@ -1,0 +1,22 @@
+---
+layout: null
+sitemap: false
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+This is the personal blog of {{ site.author.name }}. All posts are written in English.
+
+## Posts
+{% for post in site.posts %}{% unless post.robots contains 'noindex' %}
+- [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description | strip_newlines }}{% endunless %}{% endfor %}
+
+## Pages
+{% assign sorted_pages = site.pages | sort: 'order' %}{% for item in sorted_pages %}{% if item.title and item.url != '/404.html' %}{% unless item.robots contains 'noindex' or item.redirect_to %}
+- [{{ item.title }}]({{ item.url | absolute_url }}){% if item.description %}: {{ item.description | strip_newlines }}{% endif %}{% endunless %}{% endif %}{% endfor %}
+
+## Optional
+
+- [Atom feed]({{ site.feed.path | absolute_url }}): All posts with their full content.
+- [Sitemap]({{ '/sitemap.xml' | absolute_url }})
