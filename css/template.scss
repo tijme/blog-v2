@@ -100,6 +100,11 @@ body {
     // @include media-breakpoint-up(xxl) { &::before { content: "Breakpoint: XLL"; } }
 }
 
+::selection {
+    background-color: $body-color;
+    color: $body-bg;
+}
+
 hr {
     opacity: 0.1;
 }
